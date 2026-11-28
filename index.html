@@ -1626,6 +1626,17 @@ input.extitle{width:100%;height:58px;padding:0 16px;font-size:18px;border-radius
 .abs{padding:0 14px 14px}.abs b{display:block;margin-bottom:4px;color:var(--accent);font-size:14.5px}.abs p{margin:0 0 6px;line-height:1.95;font-size:14.5px}
 
 .plv2{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--fg)}.plv2 span{font-size:10px;font-weight:700;color:var(--muted)}.plv2 b{color:var(--accent);font-family:var(--font-en)}
+
+.phero.ph2{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px 20px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(110% 90% at 50% 0,color-mix(in srgb,var(--accent) 13%,transparent),transparent 65%),var(--surface);overflow:hidden}
+.phero.ph2::before{content:'';position:absolute;inset-inline:30%;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.85}
+.ph2av{width:104px;height:104px;border:3px solid var(--accent);background:var(--accent-soft);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 14%,transparent),0 14px 24px -12px color-mix(in srgb,var(--accent) 70%,transparent);transform-origin:50% 0;transform:scale(calc(1 - var(--pc,0)*.7));opacity:calc(1 - var(--pc,0)*1.15);will-change:transform,opacity}
+.ph2av .pedit{right:0;bottom:0;width:30px;height:30px}.ph2av .pedit svg{width:14px;height:14px}
+.phero.ph2 .pwho{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;max-width:100%;text-align:center}
+.phero.ph2 .pname{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;font-size:22px;line-height:1.25}
+.phero.ph2 .pname .nmb{margin:0;flex:none;width:28px;height:28px;border-radius:9px}.phero.ph2 .pname .nmb svg{width:14px;height:14px}
+.phero.ph2 .psub{display:block;max-width:100%;margin:0;padding:3px 12px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--font-en);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phero.ph2 .ph2lv{display:flex;flex-direction:row;align-items:center;gap:8px;margin-top:2px;padding:5px 14px 5px 12px;border-radius:99px;background:color-mix(in srgb,var(--accent) 11%,var(--surface-2));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))}
+.phero.ph2 .ph2lv span{font-size:13px;font-weight:800}
 .lvgo{margin-top:6px}
 .lvem{display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .lvh{display:flex;align-items:center;gap:16px;padding:16px;border-radius:22px;background:radial-gradient(circle at 100% 0%,var(--accent-soft),transparent 60%),var(--surface);border:1px solid var(--line);margin-bottom:10px}
@@ -9719,6 +9730,8 @@ function dwPick(){
 /* ---------- الصفحات والشريط السفلي ---------- */
 var page='notes',LANG=(pref.lang==='en')?'en':'ar';
 var pgNotes=$('#pgNotes'),pgProfile=$('#pgProfile'),tabbar=$('#tabbar');
+(function(){var tk=false;function up(){tk=false;if(pgProfile.hidden)return;var y=window.pageYOffset||document.documentElement.scrollTop||0;pgProfile.style.setProperty('--pc',Math.max(0,Math.min(1,y/120)).toFixed(3))}
+window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true})})();
 function bodyOn(ev,fn){sbody.addEventListener(ev,fn);pgProfile.addEventListener(ev,fn)}
 function ico(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
 var IC={
@@ -10046,7 +10059,7 @@ function fontHTML(){
 }
 function profileHTML(){
   var x=xpInfo(),u=cloud.user,signed=cloud.status!=='out'&&u;
-  var hero='<section class="phero"><button class="pav" data-act="avopen" aria-label="تغيير الصورة">'+avInner()+'<span class="pedit">'+ico(IC.pen)+'</span></button><div class="pwho"><div class="pname" dir="auto"'+(signed||PNAME?' data-nt':'')+'>'+(PNAME?esc(PNAME):(signed?esc(u.name||u.email||''):'ضيف'))+'<button type="button" class="nmb" data-act="nameedit" aria-label="تعديل الاسم">'+ico(IC.pen)+'</button></div><div class="psub" dir="auto" data-nt>'+(signed?esc(u.email||''):'<span>غير مسجّل الدخول</span>')+'</div></div><button type="button" class="plv2" data-act="lvopen" aria-label="المستويات والأوسمة">'+lvRast(x.L,52)+'<span>المستوى <b data-nt>'+x.L+'</b></span></button></section>';
+  var hero='<section class="phero ph2"><button class="pav ph2av" data-act="avopen" aria-label="تغيير الصورة">'+avInner()+'<span class="pedit">'+ico(IC.pen)+'</span></button><div class="pwho"><div class="pname" dir="auto"'+(signed||PNAME?' data-nt':'')+'>'+(PNAME?esc(PNAME):(signed?esc(u.name||u.email||''):'ضيف'))+'<button type="button" class="nmb" data-act="nameedit" aria-label="تعديل الاسم">'+ico(IC.pen)+'</button></div><div class="psub" dir="auto" data-nt>'+(signed?esc(u.email||''):'<span>غير مسجّل الدخول</span>')+'</div></div><button type="button" class="plv2 ph2lv" data-act="lvopen" aria-label="المستويات والأوسمة">'+lvRast(x.L,34)+'<span>المستوى <b data-nt>'+x.L+'</b></span></button></section>';
   var xpc='<section class="pxp"><div class="pxh"><span class="t">'+ico(IC.bolt)+x.title+'</span><span class="xn">'+x.xp+' XP</span></div><div class="xbar"><i style="width:'+x.pct+'%"></i></div>'+
     '<div class="exnote">'+(x.nxt?'باقي '+(x.nxt-x.xp)+' XP للمستوى '+(x.L+1):'بلغت أعلى مستوى')+'</div>'+
     '<div class="exnote">تكسب XP من: نقطة لكل 3 كلمات تضيفها، ونقطتان لكل امتحان تنجزه، ونقطتان لكل يوم نشاط وجسر وقصة.</div>'+
