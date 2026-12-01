@@ -12039,7 +12039,7 @@ function lbAgo(t){
 }
 function lbAv(r,sz){
   var a=r&&r.a;
-  return '<span class="bdav" style="width:'+sz+'px;height:'+sz+'px">'+(a==='p'?'<img alt="" src="'+CL_API+'/lb/img/'+esc(r.i)+'?v='+(r.pv||0)+'" onerror="this.remove()">':(a&&AV_SVG[a]?'<svg viewBox="0 0 96 96" aria-hidden="true">'+AV_SVG[a]+'</svg>':ico(IC.user)))+'</span>';
+  return '<span class="bdav" style="width:'+sz+'px;height:'+sz+'px">'+(a==='p'?ico(IC.user)+'<img alt="" style="grid-area:1/1;width:100%;height:100%;object-fit:cover;background:var(--surface-2);position:relative" src="'+CL_API+'/lb/img/'+esc(r.i)+'?v='+(r.pv||0)+'" onerror="this.remove()">':(a&&AV_SVG[a]?'<svg viewBox="0 0 96 96" aria-hidden="true">'+AV_SVG[a]+'</svg>':ico(IC.user)))+'</span>';
 }
 function lbForm(){
   var f=BDB.form||{},nm=f.n!=null?f.n:bdName();
@@ -12090,7 +12090,7 @@ function yoursView(){
   rows.sort(function(a,b){return ((a.j||a.f||0)-(b.j||b.f||0))||String(a.n).localeCompare(String(b.n))});
   var cards=rows.map(function(r){
     var mine=r.i===BDB.me,since=r.j||r.f||0;
-    return '<div class="yrc'+(mine?' me':'')+'"><span class="yra">'+lbAv(r,64)+'</span><b dir="auto" data-nt>'+esc(r.n)+'</b>'+(mine?'<em>أنت</em>':'<small>'+(since?'منذ '+yrMonth(since):'عضو')+'</small>')+'</div>';
+    return '<div class="yrc'+(mine?' me':'')+'"><span class="yra">'+lbAv(r,64)+'</span><b dir="auto" data-nt>'+esc(r.n)+'</b>'+(mine?'<em>أنت</em>':'')+'</div>';
   }).join('');
   var more=BDB.us&&+BDB.us.n>rows.length?+BDB.us.n-rows.length:0;
   var mt=more?'<div class="yrc yrmore" aria-label="مستخدمون آخرون"><span class="yrp"><b dir="ltr" data-nt>+'+more+'</b></span><b>آخرون</b><small>مستخدمون آخرون</small></div>':'';
