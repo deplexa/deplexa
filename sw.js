@@ -1,6 +1,6 @@
 /* يخزّن ملفات التطبيق للعمل بدون إنترنت. لا يلمس كلمات المستخدم أبدًا لأنها في localStorage وليست في الكاش.
    يفتح من الكاش فورًا ويحدّث في الخلفية، فلا ينتظر الشبكة عند الفتح. غيّر رقم VERSION عند كل إصدار. */
-const VERSION = 'words-v276';
+const VERSION = 'words-v293';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './bd.webp'];
 
 self.addEventListener('install', (e) => {
@@ -36,17 +36,6 @@ self.addEventListener('fetch', (e) => {
     return res;
   });
   if (fresh) { e.respondWith(net().catch(() => Response.error())); return; }
-  if (isDoc) {
-    e.respondWith(
-      new Promise((resolve) => {
-        let done = false;
-        const fallback = () => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match('./index.html'));
-        const t = setTimeout(() => { if (!done) { done = true; fallback().then((m) => resolve(m || net().catch(() => Response.error()))); } }, 2500);
-        net().then((res) => { if (!done) { done = true; clearTimeout(t); resolve(res); } }).catch(() => { if (!done) { done = true; clearTimeout(t); fallback().then((m) => resolve(m || Response.error())); } });
-      })
-    );
-    return;
-  }
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((m) => {
       if (m) { e.waitUntil(new Promise((r) => setTimeout(r, isDoc ? 15000 : 0)).then(() => net()).catch(() => {})); return m; }
